@@ -29,41 +29,48 @@ const Header = () => {
     <header
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-white/95 backdrop-blur-sm border-b border-gray-200"
-          : "bg-white"
+          ? "bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-soft"
+          : "bg-white/90 backdrop-blur-sm"
       }`}
     >
       <div className="container mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="flex justify-between items-center py-5">
+        <div className="flex justify-between items-center py-4">
           <div className="flex items-center">
-            <Link to="/" className="flex items-center">
-              <span className="text-2xl font-bold text-black tracking-tight">
+            <Link to="/" className="flex items-center group">
+              <span className="text-2xl font-bold bg-gradient-to-r from-black via-gray-800 to-black bg-clip-text text-transparent group-hover:from-blue-600 group-hover:via-purple-600 group-hover:to-pink-600 transition-all duration-300 tracking-tight">
                 ET TECH X
               </span>
             </Link>
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-10">
+          <nav className="hidden md:flex items-center space-x-8">
             <NavLink
               to="/"
               className={({ isActive }) =>
-                `text-sm font-medium transition-colors ${
+                `relative text-sm font-semibold transition-all duration-300 px-3 py-2 rounded-lg ${
                   isActive
-                    ? "text-black"
-                    : "text-gray-600 hover:text-black"
+                    ? "text-black bg-gray-50"
+                    : "text-gray-600 hover:text-black hover:bg-gray-50/50"
                 }`
               }
             >
-              Home
+              {({ isActive }) => (
+                <>
+                  Home
+                  {isActive && (
+                    <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full"></span>
+                  )}
+                </>
+              )}
             </NavLink>
             <NavLink
               to="/about"
               className={({ isActive }) =>
-                `text-sm font-medium transition-colors ${
+                `relative text-sm font-semibold transition-all duration-300 px-3 py-2 rounded-lg ${
                   isActive
-                    ? "text-black"
-                    : "text-gray-600 hover:text-black"
+                    ? "text-black bg-gray-50"
+                    : "text-gray-600 hover:text-black hover:bg-gray-50/50"
                 }`
               }
             >
@@ -72,10 +79,10 @@ const Header = () => {
             <NavLink
               to="/conference"
               className={({ isActive }) =>
-                `text-sm font-medium transition-colors ${
+                `relative text-sm font-semibold transition-all duration-300 px-3 py-2 rounded-lg ${
                   isActive
-                    ? "text-black"
-                    : "text-gray-600 hover:text-black"
+                    ? "text-black bg-gray-50"
+                    : "text-gray-600 hover:text-black hover:bg-gray-50/50"
                 }`
               }
             >
@@ -84,10 +91,10 @@ const Header = () => {
             <NavLink
               to="/why-visit"
               className={({ isActive }) =>
-                `text-sm font-medium transition-colors ${
+                `relative text-sm font-semibold transition-all duration-300 px-3 py-2 rounded-lg ${
                   isActive
-                    ? "text-black"
-                    : "text-gray-600 hover:text-black"
+                    ? "text-black bg-gray-50"
+                    : "text-gray-600 hover:text-black hover:bg-gray-50/50"
                 }`
               }
             >
@@ -96,10 +103,10 @@ const Header = () => {
             <NavLink
               to="/why-exhibit"
               className={({ isActive }) =>
-                `text-sm font-medium transition-colors ${
+                `relative text-sm font-semibold transition-all duration-300 px-3 py-2 rounded-lg ${
                   isActive
-                    ? "text-black"
-                    : "text-gray-600 hover:text-black"
+                    ? "text-black bg-gray-50"
+                    : "text-gray-600 hover:text-black hover:bg-gray-50/50"
                 }`
               }
             >
@@ -108,10 +115,10 @@ const Header = () => {
             <NavLink
               to="/blog"
               className={({ isActive }) =>
-                `text-sm font-medium transition-colors ${
+                `relative text-sm font-semibold transition-all duration-300 px-3 py-2 rounded-lg ${
                   isActive
-                    ? "text-black"
-                    : "text-gray-600 hover:text-black"
+                    ? "text-black bg-gray-50"
+                    : "text-gray-600 hover:text-black hover:bg-gray-50/50"
                 }`
               }
             >
@@ -120,10 +127,10 @@ const Header = () => {
             <NavLink
               to="/glimpse"
               className={({ isActive }) =>
-                `text-sm font-medium transition-colors ${
+                `relative text-sm font-semibold transition-all duration-300 px-3 py-2 rounded-lg ${
                   isActive
-                    ? "text-black"
-                    : "text-gray-600 hover:text-black"
+                    ? "text-black bg-gray-50"
+                    : "text-gray-600 hover:text-black hover:bg-gray-50/50"
                 }`
               }
             >
@@ -131,16 +138,16 @@ const Header = () => {
             </NavLink>
           </nav>
 
-          <div className="hidden md:flex items-center space-x-6">
+          <div className="hidden md:flex items-center space-x-4">
             <a
               href="tel:+919346407359"
-              className="text-sm font-medium text-gray-600 hover:text-black transition-colors"
+              className="text-sm font-semibold text-gray-600 hover:text-blue-600 transition-colors px-3 py-2 rounded-lg hover:bg-gray-50/50"
             >
               +91-9346407359
             </a>
             <Link
               to="/contact"
-              className="px-6 py-2.5 rounded-xl bg-black text-white text-sm font-medium hover:bg-gray-800 transition-all duration-200"
+              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-black to-gray-800 text-white text-sm font-semibold hover:from-gray-800 hover:to-black transition-all duration-300 shadow-medium hover:shadow-large transform hover:-translate-y-0.5"
             >
               Contact Us
             </Link>
@@ -174,10 +181,10 @@ const Header = () => {
               <NavLink
                 to="/"
                 className={({ isActive }) =>
-                  `block py-3 px-4 text-base font-medium rounded-lg transition-colors ${
+                  `block py-3 px-4 text-base font-semibold rounded-lg transition-all duration-300 ${
                     isActive
-                      ? "bg-gray-100 text-black"
-                      : "text-gray-600 hover:bg-gray-50 hover:text-black"
+                      ? "bg-gradient-to-r from-blue-50 to-purple-50 text-black border-l-4 border-blue-600"
+                      : "text-gray-600 hover:bg-gray-50 hover:text-black hover:pl-6"
                   }`
                 }
                 onClick={() => setIsMenuOpen(false)}
@@ -187,10 +194,10 @@ const Header = () => {
               <NavLink
                 to="/about"
                 className={({ isActive }) =>
-                  `block py-3 px-4 text-base font-medium rounded-lg transition-colors ${
+                  `block py-3 px-4 text-base font-semibold rounded-lg transition-all duration-300 ${
                     isActive
-                      ? "bg-gray-100 text-black"
-                      : "text-gray-600 hover:bg-gray-50 hover:text-black"
+                      ? "bg-gradient-to-r from-blue-50 to-purple-50 text-black border-l-4 border-blue-600"
+                      : "text-gray-600 hover:bg-gray-50 hover:text-black hover:pl-6"
                   }`
                 }
                 onClick={() => setIsMenuOpen(false)}
@@ -200,10 +207,10 @@ const Header = () => {
               <NavLink
                 to="/conference"
                 className={({ isActive }) =>
-                  `block py-3 px-4 text-base font-medium rounded-lg transition-colors ${
+                  `block py-3 px-4 text-base font-semibold rounded-lg transition-all duration-300 ${
                     isActive
-                      ? "bg-gray-100 text-black"
-                      : "text-gray-600 hover:bg-gray-50 hover:text-black"
+                      ? "bg-gradient-to-r from-blue-50 to-purple-50 text-black border-l-4 border-blue-600"
+                      : "text-gray-600 hover:bg-gray-50 hover:text-black hover:pl-6"
                   }`
                 }
                 onClick={() => setIsMenuOpen(false)}
@@ -213,10 +220,10 @@ const Header = () => {
               <NavLink
                 to="/why-visit"
                 className={({ isActive }) =>
-                  `block py-3 px-4 text-base font-medium rounded-lg transition-colors ${
+                  `block py-3 px-4 text-base font-semibold rounded-lg transition-all duration-300 ${
                     isActive
-                      ? "bg-gray-100 text-black"
-                      : "text-gray-600 hover:bg-gray-50 hover:text-black"
+                      ? "bg-gradient-to-r from-blue-50 to-purple-50 text-black border-l-4 border-blue-600"
+                      : "text-gray-600 hover:bg-gray-50 hover:text-black hover:pl-6"
                   }`
                 }
                 onClick={() => setIsMenuOpen(false)}
@@ -226,10 +233,10 @@ const Header = () => {
               <NavLink
                 to="/why-exhibit"
                 className={({ isActive }) =>
-                  `block py-3 px-4 text-base font-medium rounded-lg transition-colors ${
+                  `block py-3 px-4 text-base font-semibold rounded-lg transition-all duration-300 ${
                     isActive
-                      ? "bg-gray-100 text-black"
-                      : "text-gray-600 hover:bg-gray-50 hover:text-black"
+                      ? "bg-gradient-to-r from-blue-50 to-purple-50 text-black border-l-4 border-blue-600"
+                      : "text-gray-600 hover:bg-gray-50 hover:text-black hover:pl-6"
                   }`
                 }
                 onClick={() => setIsMenuOpen(false)}
@@ -239,10 +246,10 @@ const Header = () => {
               <NavLink
                 to="/blog"
                 className={({ isActive }) =>
-                  `block py-3 px-4 text-base font-medium rounded-lg transition-colors ${
+                  `block py-3 px-4 text-base font-semibold rounded-lg transition-all duration-300 ${
                     isActive
-                      ? "bg-gray-100 text-black"
-                      : "text-gray-600 hover:bg-gray-50 hover:text-black"
+                      ? "bg-gradient-to-r from-blue-50 to-purple-50 text-black border-l-4 border-blue-600"
+                      : "text-gray-600 hover:bg-gray-50 hover:text-black hover:pl-6"
                   }`
                 }
                 onClick={() => setIsMenuOpen(false)}
@@ -252,10 +259,10 @@ const Header = () => {
               <NavLink
                 to="/glimpse"
                 className={({ isActive }) =>
-                  `block py-3 px-4 text-base font-medium rounded-lg transition-colors ${
+                  `block py-3 px-4 text-base font-semibold rounded-lg transition-all duration-300 ${
                     isActive
-                      ? "bg-gray-100 text-black"
-                      : "text-gray-600 hover:bg-gray-50 hover:text-black"
+                      ? "bg-gradient-to-r from-blue-50 to-purple-50 text-black border-l-4 border-blue-600"
+                      : "text-gray-600 hover:bg-gray-50 hover:text-black hover:pl-6"
                   }`
                 }
                 onClick={() => setIsMenuOpen(false)}
@@ -265,7 +272,7 @@ const Header = () => {
               <div className="pt-4">
                 <Link
                   to="/contact"
-                  className="block px-6 py-3 text-center rounded-xl bg-black text-white font-medium"
+                  className="block px-6 py-3 text-center rounded-xl bg-gradient-to-r from-black to-gray-800 text-white font-semibold shadow-medium hover:shadow-large transition-all duration-300"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   Contact Us

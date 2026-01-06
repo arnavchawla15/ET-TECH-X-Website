@@ -5,19 +5,68 @@ import { HiOutlineUsers, HiOutlineTrendingUp, HiOutlineGlobeAlt, HiOutlinePresen
 
 const WhyExhibit = () => {
   return (
-    <div className="bg-white pt-20">
+    <div className="bg-white pt-20 relative min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-24">
-        <div className="container mx-auto px-6 sm:px-8 lg:px-12">
+      <section className="relative py-24 overflow-hidden">
+        {/* Background gradient effects - Enhanced */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <motion.div 
+            className="absolute -top-40 -left-40 w-96 h-96 bg-gradient-to-br from-blue-500/25 via-indigo-500/20 to-purple-500/25 rounded-full mix-blend-multiply filter blur-3xl"
+            animate={{
+              x: [0, 50, 0],
+              y: [0, -30, 0],
+              scale: [1, 1.1, 1],
+            }}
+            transition={{
+              duration: 20,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          ></motion.div>
+          <motion.div 
+            className="absolute top-0 -right-20 w-96 h-96 bg-gradient-to-br from-purple-500/25 via-pink-500/20 to-rose-500/25 rounded-full mix-blend-multiply filter blur-3xl"
+            animate={{
+              x: [0, -40, 0],
+              y: [0, 50, 0],
+              scale: [1, 1.15, 1],
+            }}
+            transition={{
+              duration: 18,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 2
+            }}
+          ></motion.div>
+          <motion.div 
+            className="absolute -bottom-40 left-20 w-96 h-96 bg-gradient-to-br from-amber-500/25 via-orange-500/20 to-yellow-500/25 rounded-full mix-blend-multiply filter blur-3xl"
+            animate={{
+              x: [0, 30, 0],
+              y: [0, -40, 0],
+              scale: [1, 1.2, 1],
+            }}
+            transition={{
+              duration: 22,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 4
+            }}
+          ></motion.div>
+        </div>
+        <div className="container mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
           <motion.div 
             className="max-w-4xl mx-auto text-center"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold text-black mb-8">
+            <motion.h1 
+              className="text-5xl sm:text-6xl md:text-7xl font-bold mb-8 bg-gradient-to-r from-blue-600 via-purple-600 via-pink-600 to-orange-600 bg-clip-text text-transparent"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
               Why Exhibit at ET TECH X?
-            </h1>
+            </motion.h1>
             <div className="space-y-6 text-lg text-gray-600 leading-relaxed">
               <p>
                 ET TECH X stands at the forefront of educational innovation, offering a unique opportunity for exhibitors 

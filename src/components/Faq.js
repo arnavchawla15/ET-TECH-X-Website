@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { HiChevronDown } from 'react-icons/hi';
+import { motion } from 'framer-motion';
 
 const Faq = () => {
   const [activeIndex, setActiveIndex] = useState(null);
@@ -28,12 +29,63 @@ const Faq = () => {
   ];
 
   return (
-    <div className="bg-white pt-20">
+    <div className="bg-white pt-20 relative min-h-screen">
       {/* FAQ Section */}
-      <section className="py-24 min-h-screen">
-        <div className="container mx-auto px-6 sm:px-8 lg:px-12">
+      <section className="py-24 min-h-screen relative overflow-hidden">
+        {/* Background gradient effects - Enhanced */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <motion.div 
+            className="absolute -top-40 -left-40 w-96 h-96 bg-gradient-to-br from-blue-500/25 via-cyan-500/20 to-indigo-500/25 rounded-full mix-blend-multiply filter blur-3xl"
+            animate={{
+              x: [0, 50, 0],
+              y: [0, -30, 0],
+              scale: [1, 1.1, 1],
+            }}
+            transition={{
+              duration: 20,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          ></motion.div>
+          <motion.div 
+            className="absolute top-0 -right-20 w-96 h-96 bg-gradient-to-br from-purple-500/25 via-pink-500/20 to-rose-500/25 rounded-full mix-blend-multiply filter blur-3xl"
+            animate={{
+              x: [0, -40, 0],
+              y: [0, 50, 0],
+              scale: [1, 1.15, 1],
+            }}
+            transition={{
+              duration: 18,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 2
+            }}
+          ></motion.div>
+          <motion.div 
+            className="absolute -bottom-40 left-20 w-96 h-96 bg-gradient-to-br from-emerald-500/25 via-teal-500/20 to-cyan-500/25 rounded-full mix-blend-multiply filter blur-3xl"
+            animate={{
+              x: [0, 30, 0],
+              y: [0, -40, 0],
+              scale: [1, 1.2, 1],
+            }}
+            transition={{
+              duration: 22,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 4
+            }}
+          ></motion.div>
+        </div>
+        <div className="container mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
           <div className="max-w-3xl mx-auto text-center mb-20">
-            <h2 className="text-5xl font-bold mb-6 text-black">Frequently Asked Questions</h2>
+            <motion.h2 
+              className="text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 via-purple-600 via-pink-600 to-orange-600 bg-clip-text text-transparent"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              Frequently Asked Questions
+            </motion.h2>
             <p className="text-xl text-gray-600 leading-relaxed">
               Everything you need to know about ET TECH X.
             </p>

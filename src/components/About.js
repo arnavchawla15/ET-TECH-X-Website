@@ -4,22 +4,80 @@ import { HiOutlineLightningBolt, HiOutlineAcademicCap, HiOutlineTrendingUp, HiOu
 
 export default function About() {
   return (
-      <div className="bg-white pt-20">
+      <div className="bg-white pt-20 relative min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-24">
-        <div className="container mx-auto px-6 sm:px-8 lg:px-12">
+      <section className="relative py-24 overflow-hidden">
+        {/* Background gradient effects - Enhanced */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <motion.div 
+            className="absolute -top-40 -left-40 w-96 h-96 bg-gradient-to-br from-blue-500/25 via-indigo-500/20 to-purple-500/25 rounded-full mix-blend-multiply filter blur-3xl"
+            animate={{
+              x: [0, 50, 0],
+              y: [0, -30, 0],
+              scale: [1, 1.1, 1],
+            }}
+            transition={{
+              duration: 20,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          ></motion.div>
+          <motion.div 
+            className="absolute top-0 -right-20 w-96 h-96 bg-gradient-to-br from-purple-500/25 via-pink-500/20 to-rose-500/25 rounded-full mix-blend-multiply filter blur-3xl"
+            animate={{
+              x: [0, -40, 0],
+              y: [0, 50, 0],
+              scale: [1, 1.15, 1],
+            }}
+            transition={{
+              duration: 18,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 2
+            }}
+          ></motion.div>
+          <motion.div 
+            className="absolute -bottom-40 left-20 w-96 h-96 bg-gradient-to-br from-emerald-500/25 via-teal-500/20 to-cyan-500/25 rounded-full mix-blend-multiply filter blur-3xl"
+            animate={{
+              x: [0, 30, 0],
+              y: [0, -40, 0],
+              scale: [1, 1.2, 1],
+            }}
+            transition={{
+              duration: 22,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 4
+            }}
+          ></motion.div>
+        </div>
+        <div className="container mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
           <motion.div
             className="max-w-4xl mx-auto text-center"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            initial={{ opacity: 0, y: 30, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ 
+              duration: 0.7,
+              type: "spring",
+              stiffness: 80
+            }}
           >
-            <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold text-black mb-8">
+            <motion.h1 
+              className="text-5xl sm:text-6xl md:text-7xl font-bold mb-8 bg-gradient-to-r from-blue-600 via-purple-600 via-pink-600 to-orange-600 bg-clip-text text-transparent"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
               About ET TECH X
-            </h1>
-            <p className="text-xl text-gray-600 leading-relaxed">
+            </motion.h1>
+            <motion.p 
+              className="text-xl text-gray-600 leading-relaxed"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
               The forefront of educational innovation and the ultimate destination for shaping the future of learning
-            </p>
+            </motion.p>
           </motion.div>
         </div>
       </section>
@@ -29,11 +87,16 @@ export default function About() {
         <div className="container mx-auto px-6 sm:px-8 lg:px-12">
           <div className="max-w-4xl mx-auto">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
+              initial={{ opacity: 0, y: 30, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ 
+                duration: 0.7, 
+                delay: 0.1,
+                type: "spring",
+                stiffness: 100
+              }}
             >
-              <h2 className="text-4xl font-bold mb-10 text-black">
+              <h2 className="text-4xl font-bold mb-10 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
                 Welcome to ET TECH X
               </h2>
               <div className="space-y-6 text-lg text-gray-600 leading-relaxed">
@@ -82,45 +145,84 @@ export default function About() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                className="bg-white border border-gray-200 rounded-2xl p-10 text-center hover:border-gray-300 transition-all duration-200"
+                initial={{ opacity: 0, y: 30, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ 
+                  duration: 0.6, 
+                  delay: 0.3,
+                  type: "spring",
+                  stiffness: 100
+                }}
+                className="bg-gradient-to-br from-white via-blue-50/30 to-indigo-50/30 border border-blue-200/50 rounded-2xl p-10 text-center hover:border-blue-400 transition-all duration-300 relative overflow-hidden group"
+                whileHover={{ y: -8, scale: 1.02 }}
               >
-                <div className="w-14 h-14 rounded-xl bg-black flex items-center justify-center mx-auto mb-6">
+                <motion.div 
+                  className="absolute inset-0 bg-gradient-to-r from-blue-600/0 via-indigo-600/10 to-purple-600/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                ></motion.div>
+                <motion.div 
+                  className="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center mx-auto mb-6 shadow-medium relative z-10"
+                  whileHover={{ scale: 1.15, rotate: [0, -5, 5, 0] }}
+                  transition={{ duration: 0.4 }}
+                >
                   <HiOutlineAcademicCap className="h-7 w-7 text-white" />
-                </div>
-                <h3 className="text-xl font-bold mb-4 text-black">For Teachers</h3>
+                </motion.div>
+                <h3 className="text-xl font-bold mb-4 bg-gradient-to-r from-blue-700 to-indigo-700 bg-clip-text text-transparent relative z-10">For Teachers</h3>
                 <p className="text-gray-600 leading-relaxed">
                   Looking to engage your students in new and exciting ways with innovative teaching tools and resources.
                 </p>
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.4 }}
-                className="bg-white border border-gray-200 rounded-2xl p-10 text-center hover:border-gray-300 transition-all duration-200"
+                initial={{ opacity: 0, y: 30, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ 
+                  duration: 0.6, 
+                  delay: 0.4,
+                  type: "spring",
+                  stiffness: 100
+                }}
+                className="bg-gradient-to-br from-white via-purple-50/30 to-pink-50/30 border border-purple-200/50 rounded-2xl p-10 text-center hover:border-purple-400 transition-all duration-300 relative overflow-hidden group"
+                whileHover={{ y: -8, scale: 1.02 }}
               >
-                <div className="w-14 h-14 rounded-xl bg-black flex items-center justify-center mx-auto mb-6">
+                <motion.div 
+                  className="absolute inset-0 bg-gradient-to-r from-purple-600/0 via-pink-600/10 to-rose-600/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                ></motion.div>
+                <motion.div 
+                  className="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-600 via-pink-600 to-rose-600 flex items-center justify-center mx-auto mb-6 shadow-medium relative z-10"
+                  whileHover={{ scale: 1.15, rotate: [0, -5, 5, 0] }}
+                  transition={{ duration: 0.4 }}
+                >
                   <HiOutlineTrendingUp className="h-7 w-7 text-white" />
-                </div>
-                <h3 className="text-xl font-bold mb-4 text-black">For Administrators</h3>
+                </motion.div>
+                <h3 className="text-xl font-bold mb-4 bg-gradient-to-r from-purple-700 to-pink-700 bg-clip-text text-transparent relative z-10">For Administrators</h3>
                 <p className="text-gray-600 leading-relaxed">
                   School administrators seeking to enhance learning outcomes with cutting-edge educational solutions.
                 </p>
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.5 }}
-                className="bg-white border border-gray-200 rounded-2xl p-10 text-center hover:border-gray-300 transition-all duration-200"
+                initial={{ opacity: 0, y: 30, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ 
+                  duration: 0.6, 
+                  delay: 0.5,
+                  type: "spring",
+                  stiffness: 100
+                }}
+                className="bg-gradient-to-br from-white via-emerald-50/30 to-teal-50/30 border border-emerald-200/50 rounded-2xl p-10 text-center hover:border-emerald-400 transition-all duration-300 relative overflow-hidden group"
+                whileHover={{ y: -8, scale: 1.02 }}
               >
-                <div className="w-14 h-14 rounded-xl bg-black flex items-center justify-center mx-auto mb-6">
+                <motion.div 
+                  className="absolute inset-0 bg-gradient-to-r from-emerald-600/0 via-teal-600/10 to-cyan-600/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                ></motion.div>
+                <motion.div 
+                  className="w-14 h-14 rounded-xl bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-600 flex items-center justify-center mx-auto mb-6 shadow-medium relative z-10"
+                  whileHover={{ scale: 1.15, rotate: [0, -5, 5, 0] }}
+                  transition={{ duration: 0.4 }}
+                >
                   <HiOutlineUserGroup className="h-7 w-7 text-white" />
-                </div>
-                <h3 className="text-xl font-bold mb-4 text-black">For Learners</h3>
+                </motion.div>
+                <h3 className="text-xl font-bold mb-4 bg-gradient-to-r from-emerald-700 to-teal-700 bg-clip-text text-transparent relative z-10">For Learners</h3>
                 <p className="text-gray-600 leading-relaxed">
                   Individuals eager to expand their knowledge horizons with tools, resources, and expertise.
                 </p>
